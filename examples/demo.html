@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>consent-kit — Live Demo</title>
+  <style>
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #111827;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 16px;
+      border-radius: 10px;
+      overflow: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>consent-kit Demo</h1>
+  <p>
+    Ultra-lightweight Google Consent Mode v2 + GDPR + KVKK banner. Interact with
+    the banner below and watch <code>window.dataLayer</code> update in real time.
+  </p>
+
+  <p>
+    <button type="button" data-consent-kit-open>Cookie Preferences (Footer Trigger)</button>
+    <button type="button" id="reset-btn">Reset Consent</button>
+  </p>
+
+  <h2>Live <code>window.dataLayer</code></h2>
+  <pre id="log">[]</pre>
+
+  <script src="../dist/consent-kit.min.js"></script>
+  <script>
+    const logEl = document.getElementById("log");
+    const renderLog = () => {
+      logEl.textContent = JSON.stringify(window.dataLayer || [], null, 2);
+    };
+
+    const ck = window.ConsentKit.initConsentKit({
+      locale: "en",
+      theme: "auto",
+      position: "bottom-right",
+      policyUrl: "https://example.com/privacy",
+      onChange: () => renderLog(),
+    });
+
+    renderLog();
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      ck.reset();
+      renderLog();
+    });
+  </script>
+</body>
+</html>
