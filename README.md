@@ -1,5 +1,6 @@
 # consent-kit
 
+[![npm version](https://img.shields.io/npm/v/@lemisx/consent-kit.svg)](https://www.npmjs.com/package/@lemisx/consent-kit)
 [![CI](https://github.com/lemisx/consent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/lemisx/consent-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
@@ -18,7 +19,7 @@ Commercial CMPs (Cookiebot, OneTrust, Usercentrics) charge **$15–$200+/month**
 - **Native Google Consent Mode v2:** Automatically pushes `gtag('consent', 'default', { ...denied })` before tags fire, and updates all 7 official signals (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`, `functionality_storage`, `personalization_storage`, `security_storage`) plus a `consent_kit_update` `dataLayer` event for GTM.
 - **GDPR & KVKK Ready (EN + TR Built-In):** Auto-detects `<html lang>` or browser language, supports policy versioning (bump `version` to re-prompt visitors), and stores consent timestamp + version.
 - **Shadow DOM + Native `<dialog>`:** Completely isolated from host CSS (never breaks Tailwind/Bootstrap/WordPress themes), uses native accessible `<dialog>` modal with `Esc` and light-dismiss support, and respects `prefers-color-scheme` and `prefers-reduced-motion`.
-- **Works Everywhere:** Drop in a single `<script>` tag (HTML/WordPress/Shopify) or `npm install consent-kit` (Next.js, React, Vue, Astro, Svelte).
+- **Works Everywhere:** Drop in a single `<script>` tag (HTML/WordPress/Shopify) or `npm install @lemisx/consent-kit` (Next.js, React, Vue, Astro, Svelte).
 
 ---
 
@@ -30,7 +31,7 @@ Place this **before** your Google Tag Manager / GA4 snippet in `<head>`:
 
 ```html
 <script
-  src="https://unpkg.com/consent-kit/dist/consent-kit.min.js"
+  src="https://unpkg.com/@lemisx/consent-kit/dist/consent-kit.min.js"
   data-auto-init
   data-locale="en"
   data-theme="auto"
@@ -48,11 +49,11 @@ Add a footer button anywhere on your site to let users reopen preferences:
 ### Option 2: npm / ESM (Next.js, React, Astro, Vue, Vite)
 
 ```bash
-npm install consent-kit
+npm install @lemisx/consent-kit
 ```
 
 ```ts
-import { initConsentKit } from "consent-kit";
+import { initConsentKit } from "@lemisx/consent-kit";
 
 const consent = initConsentKit({
   locale: "en", // or "tr" (auto-detected if omitted)
@@ -127,6 +128,14 @@ npm run check   # typecheck + eslint + vitest + tsc + esbuild bundle
 ```
 
 Open [examples/demo.html](./examples/demo.html) in a browser after running `npm run build` to test the banner and inspect live `window.dataLayer` updates.
+
+---
+
+## Built by LemisX
+
+Maintained by **[LemisX](https://lemisx.com)** — Software Engineering, AI Automation & Technical SEO/GEO Agency (creators of [Serproom](https://serproom.tech)).
+
+Need custom Google Consent Mode v2, GTM/GA4 server-side tracking, or Core Web Vitals optimization for your site? Reach out via [lemisx.com](https://lemisx.com) or [Fiverr](https://www.fiverr.com/lemisx).
 
 ---
 

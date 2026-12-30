@@ -14,7 +14,7 @@ GTM/GA4 kodunuzdan **önce** `<head>` içine ekleyin:
 
 ```html
 <script
-  src="https://unpkg.com/consent-kit/dist/consent-kit.min.js"
+  src="https://unpkg.com/@lemisx/consent-kit/dist/consent-kit.min.js"
   data-auto-init
   data-locale="tr"
   data-theme="auto"
@@ -32,11 +32,11 @@ Footer'a kullanıcının tercihini sonradan değiştirebilmesi için tek bir but
 ## Next.js / React / Vue Kullanımı
 
 ```bash
-npm install consent-kit
+npm install @lemisx/consent-kit
 ```
 
 ```ts
-import { initConsentKit } from "consent-kit";
+import { initConsentKit } from "@lemisx/consent-kit";
 
 initConsentKit({
   locale: "tr",

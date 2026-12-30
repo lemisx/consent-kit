@@ -1,6 +1,9 @@
 {
-  "name": "consent-kit",
+  "name": "@lemisx/consent-kit",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Ultra-lightweight (<6 KB gzipped), zero-dependency cookie consent banner with native Google Consent Mode v2, GTM/GA4 integration, GDPR & KVKK compliance, Shadow DOM isolation, and built-in EN/TR locales.",
   "keywords": [
     "cookie-consent",
@@ -19,10 +22,10 @@
     "typescript"
   ],
   "license": "MIT",
-  "author": "LemisX",
+  "author": "LemisX <hello@lemisx.com> (https://lemisx.com)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lemisx/consent-kit.git"
+    "url": "git+https://github.com/lemisx/consent-kit.git"
   },
   "homepage": "https://github.com/lemisx/consent-kit#readme",
   "bugs": {
@@ -54,7 +57,8 @@
     "test:watch": "vitest",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "prepublishOnly": "npm run check"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",
